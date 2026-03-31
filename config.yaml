@@ -1,0 +1,108 @@
+data:
+  csv_path: "data/cleaned_data.csv"
+  encoding: "utf-8-sig"
+  text_columns:
+    - "问题描述_cleaned"
+    - "最终处理意见_cleaned"
+  text_combine_separator: " "
+  segmented_column: "combined_text"
+  order_id_column: "工单号"
+  date_column: "受理日期"
+  metadata_columns:
+    - "事件类型"
+    - "业务类型"
+    - "业务子类"
+    - "受理渠道"
+    - "缓急程度"
+    - "是否为有效投诉"
+    - "客户是否满意"
+    - "客户意见"
+    - "客户意见子类"
+    - "是否为重复投诉"
+    - "责任机构层级"
+
+noise_filter:
+  customer_fault_keywords:
+    - "客户自身原因"
+    - "客户本人原因"
+    - "无理"
+    - "客户情绪"
+    - "客户自行"
+    - "客户个人原因"
+    - "此笔工单我行无责"
+    - "不属于我行"
+    - "非我行原因"
+    - "非银行原因"
+    - "客户误解"
+    - "客户理解有误"
+
+embedding:
+  auto_detect_gpu: true
+  cpu_model: "shibing624/text2vec-base-chinese"
+  gpu_model: "BAAI/bge-large-zh-v1.5"
+  cpu_batch_size: 64
+  gpu_batch_size: 32
+  max_seq_length: 512
+  normalize: true
+  cache_path: "output/embeddings_cache.npy"
+  cache_hash_path: "output/embeddings_hash.txt"
+
+umap:
+  n_neighbors: 15
+  n_components: 50
+  min_dist: 0.0
+  metric: "cosine"
+  random_state: 42
+  viz_n_components: 2
+  viz_min_dist: 0.1
+
+hdbscan_single:
+  min_cluster_size: 3
+  min_samples: 2
+  metric: "euclidean"
+  cluster_selection_method: "leaf"
+  multi_label_threshold: 0.05
+
+hdbscan_twolayer:
+  layer1:
+    min_cluster_size: 20
+    min_samples: 10
+    cluster_selection_method: "eom"
+  layer2:
+    min_cluster_size: 3
+    min_samples: 2
+    cluster_selection_method: "leaf"
+  multi_label_threshold: 0.05
+
+leiden:
+  k_neighbors: 15
+  resolution: 3.0
+  n_iterations: -1
+  multi_resolution:
+    - 1.0
+    - 3.0
+    - 8.0
+
+bertopic:
+  min_topic_size: 3
+  umap_n_neighbors: 15
+  umap_n_components: 50
+  umap_min_dist: 0.0
+  hdbscan_min_cluster_size: 3
+  hdbscan_min_samples: 2
+  hdbscan_cluster_selection_method: "leaf"
+  multi_label_threshold: 0.05
+  generate_hierarchy: true
+
+analysis:
+  top_keywords_per_cluster: 15
+  sample_texts_per_cluster: 5
+  high_repeat_threshold: 0.2
+  high_unsatisfied_threshold: 0.3
+
+visualization:
+  dpi: 150
+  figsize: [14, 10]
+  font_path: "C:\\Windows\\Fonts\\simhei.ttf"
+  top_n_clusters_for_wordcloud: 30
+  max_words_per_cloud: 80

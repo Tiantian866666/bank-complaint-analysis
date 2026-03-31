@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+output/embeddings_cache.npy
+output/embeddings_hash.txt
+*.egg-info/
+.DS_Store
